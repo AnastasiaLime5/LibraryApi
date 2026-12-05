@@ -1,0 +1,449 @@
+:root {
+  --dark-brown: #3E2522;
+  --medium-brown: #8C6E63;
+  --golden: #D3A376;
+  --peach: #FFE0B2;
+  --cream: #FFF2DF;
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--cream);
+  color: var(--dark-brown);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.header {
+  background: var(--dark-brown);
+  color: var(--cream);
+  padding: 2rem;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  color: var(--peach);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* --- Фильтры --- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(62, 37, 34, 0.1);
+}
+
+.filters input,
+.filters select,
+.filters button {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--medium-brown);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.filters button#applyFilters {
+  background: var(--golden);
+  color: var(--dark-brown);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  border: none;
+}
+
+.filters button#applyFilters:hover {
+  background: var(--peach);
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid transparent !important;
+  color: var(--medium-brown);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-reset:hover {
+  background: rgba(140, 110, 99, 0.1);
+  border-color: var(--medium-brown) !important;
+}
+
+/* --- Заглушка "Ничего не найдено" --- */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(62, 37, 34, 0.12);
+  margin-top: 1rem;
+  animation: pageFlip 0.5s ease forwards;
+}
+
+.empty-state h2 {
+  color: var(--dark-brown);
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.empty-state p {
+  color: var(--medium-brown);
+  margin-bottom: 1.5rem;
+}
+
+.btn-reset-empty {
+  background: var(--golden);
+  color: var(--dark-brown);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-reset-empty:hover {
+  background: var(--medium-brown);
+  color: var(--white);
+}
+
+/* --- Сетка книг --- */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+@keyframes pageFlip {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.books-grid.loading-anim {
+  animation: pageFlip 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.book-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(62, 37, 34, 0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(62, 37, 34, 0.2);
+}
+
+.book-cover {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: var(--peach);
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.book-cover:hover {
+  opacity: 0.9;
+}
+
+.book-info {
+  padding: 1rem;
+  flex-grow: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.book-info:hover {
+  background: rgba(255, 224, 178, 0.2);
+}
+
+.book-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--dark-brown);
+}
+
+.book-author {
+  color: var(--medium-brown);
+  margin: 0.3rem 0;
+}
+
+.book-meta {
+  font-size: 0.9rem;
+  color: var(--medium-brown);
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --- Кнопки в карточках (Outline) --- */
+.book-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 1rem 1rem;
+}
+
+.btn-edit, .btn-delete {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-edit {
+  border: 2px solid var(--golden);
+  color: var(--dark-brown);
+}
+.btn-edit:hover {
+  background: var(--golden);
+  color: var(--white);
+}
+
+.btn-delete {
+  border: 2px solid var(--medium-brown);
+  color: var(--medium-brown);
+}
+.btn-delete:hover {
+  background: var(--medium-brown);
+  color: var(--white);
+}
+
+/* --- Пагинация --- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 2rem 0;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--medium-brown);
+  background: var(--white);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination button:hover {
+  background: var(--peach);
+}
+
+.pagination button.active {
+  background: var(--golden);
+  font-weight: bold;
+  border-color: var(--golden);
+}
+
+/* --- Плавающая кнопка добавления --- */
+.fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--golden);
+  color: var(--dark-brown);
+  font-size: 2rem;
+  border: none;
+  box-shadow: 0 6px 16px rgba(62, 37, 34, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+  background: var(--peach);
+}
+
+/* --- Модальные окна --- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(62, 37, 34, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close, .close-detail {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--medium-brown);
+  transition: color 0.2s;
+}
+
+.close:hover, .close-detail:hover {
+  color: var(--dark-brown);
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.modal-content label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.modal-content input, .modal-content select {
+  margin-top: 0.3rem;
+  padding: 0.6rem;
+  border: 1px solid var(--medium-brown);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.modal-content input:focus, .modal-content select:focus {
+  border-color: var(--golden);
+}
+
+.modal-content button[type="submit"] {
+  background: var(--golden);
+  color: var(--dark-brown);
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+  margin-top: 0.5rem;
+}
+
+.modal-content button[type="submit"]:hover {
+  background: var(--medium-brown);
+  color: var(--white);
+}
+
+.modal-content button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* --- Детальное окно --- */
+.detail-content {
+  max-width: 800px;
+}
+
+.detail-layout {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.detail-cover {
+  width: 300px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(62, 37, 34, 0.2);
+}
+
+.detail-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-info h2 {
+  font-size: 2rem;
+  color: var(--dark-brown);
+  margin-bottom: 0.5rem;
+}
+
+.detail-author {
+  font-size: 1.2rem;
+  color: var(--medium-brown);
+  margin-bottom: 1rem;
+}
+
+.detail-meta {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--golden);
+  margin-bottom: 1rem;
+}
+
+.detail-isbn {
+  font-size: 0.9rem;
+  color: var(--medium-brown);
+  margin-bottom: auto;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .detail-layout { flex-direction: column; align-items: center; }
+  .detail-cover { width: 200px; height: 300px; }
+  .detail-actions { flex-direction: column; width: 100%; }
+}
