@@ -18,12 +18,20 @@
    ```bash
    git clone https://github.com/AnastasiaLime5/LibraryApi.git
    cd LibraryApi
-Создайте файл .env в корневой папке проекта (рядом с Program.cs).
-Добавьте в него строку подключения к базе данных: ConnectionStrings__DEFAULT_CONNECTION=Data Source=library.db
+2. Создайте файл .env в корневой папке проекта (рядом с Program.cs).
+Добавьте в него строку подключения к базе данных: 
+   ```bash
+   ConnectionStrings__DEFAULT_CONNECTION=Data Source=library.db
 (Примечание: файл .env добавлен в .gitignore, поэтому его нет в репозитории в целях безопасности).
 
-Восстановите зависимости: dotnet restore
+3. Восстановите зависимости:
+   ```bash 
+   dotnet restore
 
-Примените миграции для создания базы данных: dotnet ef database update
+4. Примените миграции для создания базы данных: 
+   ```bash 
+   dotnet ef database update
 
-Запустите приложение: dotnet run
+5. Запустите приложение: 
+   ```bash
+   dotnet run
